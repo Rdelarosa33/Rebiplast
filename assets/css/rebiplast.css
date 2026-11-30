@@ -1,0 +1,851 @@
+/* REBIPLAST E.I.R.L. — Tema editorial verde bosque + crema leche evaporada (sin #ffffff en fondos) */
+
+:root {
+  --reb-cream: #f4ecdc;
+  --reb-cream-warm: #ece1cc;
+  --reb-cream-input: #f8f3e8;
+  --reb-cream-text: #f7f1e3;
+  --reb-sage: #ddebd8;
+  --reb-sage-soft: #a8d5b3;
+  --reb-forest: #0b2b1d;
+  --reb-forest-ink: #355140;
+  --reb-green: #1f6e43;
+  --reb-green-hover: #155231;
+  --reb-muted: #3d6b4c;
+  --reb-border: #c7bea9;
+  --321-studio-wa-enabled: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--reb-cream);
+}
+
+body {
+  background-color: var(--reb-cream) !important;
+  color: var(--reb-forest-ink) !important;
+  overflow-x: clip !important;
+  max-width: 100vw;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--reb-forest);
+}
+
+p {
+  color: var(--reb-forest-ink);
+  font-size: 16px;
+  line-height: 1.68;
+}
+
+a {
+  color: inherit;
+}
+
+/* Header y Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--reb-forest);
+  background-image: url("../img/hero-rebiplast.webp");
+  background-position: center right;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 43, 29, 0.78) 0%,
+    rgba(11, 43, 29, 0.48) 46%,
+    rgba(11, 43, 29, 0.84) 100%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+.header,
+.banner {
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  height: auto;
+}
+
+.header-wrapper {
+  display: grid;
+  grid-template-columns: auto 1fr auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 56px 16px;
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.nav-left {
+  justify-self: center;
+}
+
+.nav-right {
+  justify-self: center;
+}
+
+.header-cta {
+  justify-self: start;
+}
+
+.header-phone {
+  justify-self: end;
+}
+
+.menu {
+  gap: 28px;
+}
+
+.menu-item {
+  margin-right: 0;
+}
+
+.menu-link,
+.link-doted-white,
+.footer-number {
+  color: var(--reb-cream-text);
+  white-space: nowrap;
+}
+
+.menu-link:hover,
+.link-doted-white:hover,
+.footer-number:hover {
+  color: var(--reb-sage-soft);
+  border-bottom-color: var(--reb-sage-soft);
+}
+
+.link-doted-white {
+  border-bottom: 1px dashed var(--reb-cream-text);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.simple-logo {
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.banner {
+  height: auto;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: flex-end;
+}
+
+.main-content.banner-content {
+  width: 88%;
+  padding-top: 96px;
+  padding-bottom: 68px;
+  height: auto;
+}
+
+.banner-inner {
+  padding-bottom: 0;
+  color: var(--reb-cream-text);
+}
+
+.hero .overheading {
+  color: var(--reb-sage-soft);
+  margin-bottom: 24px;
+}
+
+.hero-heading {
+  color: var(--reb-cream-text);
+  font-size: clamp(34px, 4.6vw, 66px);
+  line-height: 1.12;
+  letter-spacing: 0.08em;
+  max-width: 1040px;
+  margin-inline: auto;
+}
+
+/* Secciones fondo crema leche evaporada */
+.section {
+  background-color: var(--reb-cream);
+}
+
+.main-content.section-content {
+  padding-top: 128px;
+  padding-bottom: 128px;
+}
+
+.vertical-line {
+  background-color: var(--reb-green);
+}
+
+.green-title,
+.over-green,
+.overheading,
+.box-over,
+.author {
+  color: var(--reb-muted);
+}
+
+.box-over {
+  letter-spacing: 0.44em;
+}
+
+.link-doted-black {
+  color: var(--reb-forest);
+  border-bottom-color: var(--reb-green);
+}
+
+.link-doted-black:hover {
+  color: var(--reb-green);
+  border-bottom-color: var(--reb-green);
+}
+
+.tips-image img,
+.book-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 22px 44px -22px rgba(11, 43, 29, 0.35);
+}
+
+.book-image {
+  width: 38%;
+}
+
+.book-text {
+  width: 52%;
+}
+
+.logos-wrapper {
+  gap: 24px;
+  margin-top: 96px;
+  align-items: center;
+}
+
+.logos-wrapper img {
+  width: 100%;
+  max-width: 210px;
+  height: auto;
+  justify-self: center;
+  opacity: 0.92;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.logos-wrapper img:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+/* Botón sólido verde Rebiplast */
+.dodger-blue-button {
+  background-color: var(--reb-green);
+  color: var(--reb-cream-text);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.dodger-blue-button:hover {
+  background-color: var(--reb-green-hover);
+  color: var(--reb-cream-text);
+}
+
+/* Franja intermedia oscura */
+.step {
+  position: relative;
+  background-color: #092317;
+  background-image: url("../img/banner-proceso.webp");
+  background-position: center;
+  background-size: cover;
+}
+
+.step::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(9, 35, 23, 0.42);
+  pointer-events: none;
+}
+
+.main-content.step-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 150px;
+  padding-bottom: 130px;
+}
+
+.white-heading {
+  color: var(--reb-cream-text);
+}
+
+.step .white-heading {
+  font-size: clamp(32px, 4.2vw, 58px);
+  line-height: 1.18;
+}
+
+/* Tarjetas de servicios */
+.pricing-wrapper {
+  gap: 24px;
+  align-items: stretch;
+}
+
+.pricing-box {
+  width: 32%;
+  flex: 1 1 0;
+  padding: 58px 38px 72px 48px;
+  border: 1px solid rgba(11, 43, 29, 0.08);
+  border-radius: 4px;
+}
+
+.pricing-box.individual,
+.pricing-box.couples {
+  max-width: none;
+  background-color: var(--reb-cream-warm);
+}
+
+.pricing-box.group {
+  background-color: var(--reb-sage);
+  border-color: rgba(31, 110, 67, 0.24);
+}
+
+.pricing-box h3 {
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.16;
+  margin-bottom: 22px;
+}
+
+.pricing-box .list {
+  color: var(--reb-forest-ink);
+  font-size: 15px;
+  line-height: 1.6;
+  margin-left: 18px;
+  margin-bottom: 34px;
+}
+
+.box-shape {
+  pointer-events: none;
+  width: 112px;
+  height: auto;
+  bottom: -6px;
+  right: 8px;
+}
+
+/* Sección Logros, Misión, Visión y Valores + Slider */
+.testimonials {
+  background-color: var(--reb-cream);
+  padding-bottom: 120px;
+  align-items: stretch;
+}
+
+.half.half-slider {
+  padding: 48px 56px;
+}
+
+.half-photo {
+  overflow: hidden;
+  border-radius: 4px 0 0 4px;
+}
+
+.half-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 500px;
+  object-fit: cover;
+  display: block;
+}
+
+.testimonial-slider {
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  background: transparent;
+}
+
+.w-slider-mask {
+  height: auto;
+  white-space: normal;
+  overflow: visible;
+}
+
+.testimonial-slider .slide {
+  display: none;
+  white-space: normal;
+  text-align: center;
+}
+
+.testimonial-slider .slide.is-active {
+  display: block;
+  animation: rebFadeIn 0.32s ease;
+}
+
+@keyframes rebFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quotation-mark {
+  margin-bottom: 24px;
+  width: 34px;
+  height: auto;
+}
+
+.slide h4 {
+  font-size: clamp(24px, 2.3vw, 34px);
+  line-height: 1.24;
+  margin-bottom: 18px;
+}
+
+.quote {
+  color: var(--reb-forest-ink);
+  font-size: 16.5px;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+.author {
+  margin-bottom: 26px;
+}
+
+.slider-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.slider-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.slider-btn:hover {
+  transform: scale(1.06);
+}
+
+.slider-btn img {
+  width: 38px;
+  height: 38px;
+  display: block;
+}
+
+.slider-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.slider-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--reb-green);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, width 0.2s ease;
+}
+
+.slider-dot.is-active {
+  width: 24px;
+  background-color: var(--reb-green);
+}
+
+/* Formulario de Cotización */
+.booking {
+  background-color: var(--reb-cream-warm);
+}
+
+.main-content.booking-content {
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+
+.booking-text {
+  margin-bottom: 44px;
+}
+
+.text-field,
+.textarea {
+  background-color: var(--reb-cream-input);
+  border: 1px solid var(--reb-border);
+  border-radius: 3px;
+  color: var(--reb-forest);
+  font-size: 15px;
+  padding: 12px 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-field::placeholder,
+.textarea::placeholder {
+  color: #6b7d6f;
+}
+
+.text-field:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--reb-green);
+  box-shadow: 0 0 0 3px rgba(31, 110, 67, 0.14);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  box-sizing: border-box;
+}
+
+.form-feedback {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background-color: var(--reb-sage);
+  border: 1px solid var(--reb-green);
+  border-radius: 4px;
+  color: var(--reb-forest);
+  font-size: 15px;
+  text-align: center;
+}
+
+.form-feedback[hidden] {
+  display: none;
+}
+
+.form-feedback a {
+  color: var(--reb-green);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Galería 9 tiles */
+.stripe {
+  background-color: var(--reb-cream);
+  padding: 24px 20px;
+}
+
+.stripe .grid {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 16px;
+}
+
+.stripe .grid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+}
+
+/* Barra de contacto */
+.contact {
+  background-color: var(--reb-cream-warm);
+}
+
+.main-content.contact-content {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.contact-inner {
+  gap: 18px;
+}
+
+.contact-adress,
+.contact-telephone,
+.contact-inner .link {
+  color: var(--reb-forest);
+}
+
+.contact-telephone {
+  border-left: 1px solid rgba(11, 43, 29, 0.28);
+  border-right: 1px solid rgba(11, 43, 29, 0.28);
+  font-weight: 700;
+}
+
+/* Franja panorámica final (reemplaza video de licuadora) */
+.showcase-band {
+  background-color: var(--reb-cream);
+  overflow: hidden;
+}
+
+.showcase-band img {
+  width: 100%;
+  height: 44vh;
+  min-height: 260px;
+  max-height: 460px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Footer */
+.footer {
+  background-color: var(--reb-forest);
+  background-image: url("../img/footer-wave.svg");
+  color: #e7decb;
+}
+
+.main-content.footer-content {
+  color: var(--reb-cream-text);
+  padding-top: 112px;
+  padding-bottom: 44px;
+}
+
+.footer p,
+.footer-list,
+.footer .list-item {
+  color: #d9cfba;
+}
+
+.footer .link.social {
+  color: var(--reb-sage-soft);
+  margin-right: 14px;
+  text-decoration: none;
+  letter-spacing: 0.16em;
+}
+
+.footer .link.social:hover {
+  color: var(--reb-cream-text);
+}
+
+.footer-copy {
+  font-size: 14px;
+  color: #b7c4ba !important;
+  margin-bottom: 0;
+}
+
+/* Responsive Tablet & Móvil */
+@media screen and (max-width: 991px) {
+  .header-wrapper {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+    padding: 26px 24px 10px;
+  }
+
+  .header-brand {
+    order: 1;
+  }
+
+  .nav-left {
+    order: 2;
+  }
+
+  .nav-right {
+    order: 3;
+  }
+
+  .header-cta {
+    order: 4;
+    justify-self: center;
+  }
+
+  .header-phone {
+    order: 5;
+    justify-self: center;
+  }
+
+  .menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+  }
+
+  .over-wrapper {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .simple-logo {
+    width: 185px;
+  }
+
+  .hero {
+    min-height: auto;
+  }
+
+  .main-content.banner-content {
+    padding-top: 72px;
+    padding-bottom: 56px;
+  }
+
+  .main-content.section-content {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .section-wrapper,
+  .section-wrapper.mirror {
+    flex-direction: column;
+    gap: 32px;
+    padding-top: 64px;
+  }
+
+  .section-text,
+  .tips-image,
+  .book-text,
+  .book-image {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .logos-wrapper {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 56px;
+    margin-bottom: 0;
+  }
+
+  .main-content.step-content {
+    padding-top: 84px;
+    padding-bottom: 84px;
+  }
+
+  .pricing-wrapper {
+    flex-direction: column;
+  }
+
+  .pricing-box {
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    box-sizing: border-box;
+    padding: 42px 28px 54px;
+  }
+
+  .testimonials {
+    width: 100%;
+    flex-direction: column;
+    padding-bottom: 56px;
+  }
+
+  .half,
+  .half.half-slider {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .half.half-slider {
+    padding: 48px 24px;
+  }
+
+  .half-photo {
+    border-radius: 0;
+  }
+
+  .half-photo img {
+    min-height: 320px;
+    max-height: 440px;
+  }
+
+  .main-content.booking-content {
+    padding-top: 72px;
+    padding-bottom: 72px;
+  }
+
+  .stripe .grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .contact-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .contact-telephone {
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid rgba(11, 43, 29, 0.2);
+    border-bottom: 1px solid rgba(11, 43, 29, 0.2);
+    padding: 12px 0;
+    width: 100%;
+  }
+
+  .footer-wrapper {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-bottom: 44px;
+  }
+
+  .main-content.footer-content {
+    padding-top: 72px;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .main-content {
+    width: 90%;
+  }
+
+  .hero-heading {
+    font-size: 32px;
+    line-height: 1.18;
+    letter-spacing: 0.05em;
+  }
+
+  .logos-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .field-row {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .text-field {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+  }
+
+  .dodger-blue-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .buy-wrapper {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}

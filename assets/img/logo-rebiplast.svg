@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 54" width="260" height="54" role="img" aria-label="REBIPLAST">
+  <g transform="translate(2, 7)">
+    <path d="M20 2 L36 8 V20 C36 30 28.5 37 20 40 C11.5 37 4 30 4 20 V8 Z" fill="#1f6e43" stroke="#9fd0aa" stroke-width="1.6"/>
+    <text x="20" y="27" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#f7f1e3">R</text>
+  </g>
+  <text x="50" y="30" font-family="Georgia, 'Times New Roman', serif" font-size="23" letter-spacing="3.5" fill="#f7f1e3">REBIPLAST</text>
+  <text x="51" y="44" font-family="Arial, sans-serif" font-size="8.2" letter-spacing="2.6" fill="#a8d5b3">AUTOPARTES PLÁSTICAS</text>
+</svg>
