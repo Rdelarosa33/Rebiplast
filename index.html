@@ -3,335 +3,681 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>REBIPLAST E.I.R.L. — Reparación Profesional de Autopartes Plásticas</title>
-  <meta name="description" content="REBIPLAST E.I.R.L., fundada en 1996 en Lima, Perú. Primer Taller Certificado por CESVI Argentina y Empresa Peruana del Año 2018 y 2019 en reparación profesional de autopartes plásticas.">
+  <title>REBIPLAST E.I.R.L. — Taller Certificado CESVI Argentina · Registro Nº 1804</title>
+  <meta name="description" content="REBIPLAST E.I.R.L., especialistas desde 1996 en reparación profesional de autopartes plásticas en San Miguel, Lima. Primer Taller Certificado por CESVI Argentina (Registro Nº 1804, Septiembre 2026 - Agosto 2027), atención preferencial CLEAS.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="REBIPLAST — Reparación Profesional de Autopartes Plásticas">
-  <meta property="og:description" content="Especialistas desde 1996 en reconstrucción y reparación certificada de parachoques, faros, molduras y componentes plásticos automotrices.">
-  <meta property="og:image" content="assets/img/hero-rebiplast.webp">
+  <meta property="og:title" content="REBIPLAST E.I.R.L. — Reparación Profesional de Autopartes Plásticas">
+  <meta property="og:description" content="Certificación oficial CESVI Argentina · Registro Nº 1804 · Atención preferencial CLEAS. Cotiza tu reparación directamente por correo.">
+  <meta property="og:image" content="assets/img/hero-poster.webp">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/style-0.css">
-  <link rel="stylesheet" href="assets/css/style-1.css">
-  <link rel="stylesheet" href="assets/css/rebiplast.css">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/cinema.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <!-- Portada Principal -->
-  <header class="hero" id="inicio" data-321-bg="bg-0">
-    <nav class="header" aria-label="Navegación principal">
-      <div class="header-wrapper">
-        <div class="header-cta">
-          <a href="#cotizar" class="link-doted-white" data-321-orig-href="#cotizar" data-321-node="txt-1">COTIZAR AHORA</a>
-        </div>
+  <!-- Barra de navegación fija -->
+  <header class="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="#home" class="nav-brand" aria-label="REBIPLAST Inicio" data-321-node="txt-0" data-321-role="icon-link">
+        <img src="assets/img/logo-rebiplast-light.svg" alt="REBIPLAST Autopartes Plásticas" class="nav-logo" width="195" height="41" decoding="sync" data-321-img="img-0" data-321-role="logo">
+      </a>
 
-        <ul class="menu w-list-unstyled nav-left">
-          <li class="menu-item"><a href="#quienes-somos" class="menu-link" data-321-node="txt-2">Quiénes Somos</a></li>
-          <li class="menu-item"><a href="#especialidad" class="menu-link" data-321-node="txt-3">Especialidad</a></li>
-        </ul>
-
-        <div class="header-brand">
-          <a href="#inicio" class="brand w-inline-block" aria-label="REBIPLAST Inicio" data-321-node="txt-0" data-321-role="icon-link">
-            <img src="assets/img/logo-rebiplast.svg" alt="REBIPLAST Autopartes Plásticas" class="simple-logo" width="210" height="44" decoding="sync" data-321-img="img-0" data-321-role="logo">
-          </a>
-        </div>
-
-        <ul class="menu w-list-unstyled nav-right">
-          <li class="menu-item"><a href="#servicios" class="menu-link" data-321-node="txt-4">Servicios</a></li>
-          <li class="menu-item"><a href="#logros" class="menu-link" data-321-node="txt-5">Logros</a></li>
-        </ul>
-
-        <div class="header-phone">
-          <a href="#cotizar" class="link-doted-white" data-321-orig-href="#cotizar" data-321-node="txt-6">ESCRÍBENOS</a>
-        </div>
-      </div>
-    </nav>
-
-    <div class="banner">
-      <div class="main-content banner-content">
-        <div class="banner-wrapper">
-          <div class="banner-inner">
-            <p class="overheading" data-321-node="txt-7">DESDE EL 04 DE NOVIEMBRE DE 1996 · LIMA, PERÚ</p>
-            <h1 class="hero-heading" data-321-node="txt-8">Reparación Profesional<br>de Autopartes Plásticas</h1>
-          </div>
-        </div>
+      <div class="nav-actions">
+        <a href="#cotizar" class="nav-cta-pill" data-321-orig-href="#cotizar" data-321-node="txt-1">Cotizar</a>
+        <button type="button" class="menu-toggle-btn" data-drawer-open aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-drawer">
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+          <span class="menu-bar"></span>
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Quiénes Somos + Credenciales + Especialidad y Calidad -->
-    <section id="quienes-somos" class="section">
-      <div class="main-content section-content">
-        <div class="section-wrapper">
-          <div class="section-text">
-            <div class="over-wrapper">
-              <div class="vertical-line"></div>
-              <p class="green-title" data-321-node="txt-9">Quiénes Somos</p>
+  <!-- Menú Drawer pantalla completa -->
+  <div id="nav-drawer" class="nav-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Menú principal">
+    <div class="drawer-top">
+      <img src="assets/img/logo-rebiplast-light.svg" alt="REBIPLAST" width="195" height="41">
+      <button type="button" class="drawer-close" data-drawer-close aria-label="Cerrar menú">&times;</button>
+    </div>
+
+    <div class="drawer-grid">
+      <nav class="drawer-links" aria-label="Secciones del sitio">
+        <a href="#home" class="drawer-link" data-321-node="txt-2">Inicio</a>
+        <a href="#areas" class="drawer-link" data-321-node="txt-3">Especialidades</a>
+        <a href="#servicios" class="drawer-link" data-321-node="txt-4">Servicios Técnicos</a>
+        <a href="#proceso" class="drawer-link" data-321-node="txt-5">Nuestro Enfoque</a>
+        <a href="#certificacion" class="drawer-link" data-321-node="txt-6">Certificado CESVI Nº 1804</a>
+        <a href="#valores" class="drawer-link" data-321-node="txt-7">Misión, Visión y Valores</a>
+        <a href="#cotizar" class="drawer-link" data-321-orig-href="#cotizar" data-321-node="txt-8">Cotizar por Correo</a>
+      </nav>
+
+      <div class="drawer-meta">
+        <div class="drawer-meta-title" data-321-node="txt-9">REBIPLAST E.I.R.L. · RUC 20381492371</div>
+        <div data-321-node="txt-10">Av. Universitaria Nro. 437, San Miguel, Lima · Perú</div>
+        <div data-321-node="txt-11">contacto@rebiplast.com.pe</div>
+        <div data-321-node="txt-12">Lun – Vie: 8:30 – 18:00 · Sáb: 9:00 – 13:00</div>
+        <div data-321-node="txt-13">Registro CESVI Argentina Nº 1804 · Atención Preferencial CLEAS</div>
+      </div>
+    </div>
+
+    <div class="drawer-top">
+      <span>Especialistas desde 1996</span>
+      <span>Red Exclusiva CESVI Argentina | 30 Años</span>
+    </div>
+  </div>
+
+  <!-- Sección 0: Portada con Video Real Comprimido + Escenas Deslizantes -->
+  <section class="hero-wrap" id="home" data-321-sec="home">
+    <div class="hero-sticky">
+      <div class="hero-video-bg" data-321-bg="bg-0">
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.webp" data-321-video="vid-0">
+          <source src="assets/video/hero-rebiplast.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-video-scrim" aria-hidden="true"></div>
+
+      <div class="hero-stage">
+        <!-- Escena 0: Portada principal -->
+        <div class="hero-scene is-active" data-hero-scene="0">
+          <span class="hero-kicker" data-321-node="txt-14">REBIPLAST E.I.R.L. · DESDE 1996</span>
+          <div class="hero-split-rule">
+            <h1 class="main-heading main-heading--hero" data-321-node="txt-15">
+              Ingeniería en
+              <strong>Autopartes Plásticas</strong>
+            </h1>
+            <div class="hero-right-copy">
+              <p class="hero-sub" data-321-node="txt-16">
+                <em>Restauración certificada</em> de parachoques, faros LED y polímeros automotrices con acabado original.
+              </p>
+              <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar" data-321-node="txt-17">Solicitar cotización por correo</a>
             </div>
-            <h3 data-321-node="txt-10">Trayectoria formal desde 1996 en Lima</h3>
-            <p class="margin-bottom-medium" data-321-node="txt-11">
-              Creados el 04 de noviembre de 1996 (RUC 20381492371), incursionamos en el mercado automotriz al identificar la falta de reparaciones verdaderamente profesionales para componentes plásticos, ejecutando cada trabajo según procedimientos técnicos específicos y exigencias formales.
+          </div>
+        </div>
+
+        <!-- Escena 1: Trayectoria -->
+        <div class="hero-scene" data-hero-scene="1">
+          <div class="hero-story-card">
+            <span class="hero-kicker" data-321-node="txt-18">EXPERIENCIA Y PRECISIÓN</span>
+            <h2 class="hero-story-title" data-321-node="txt-19">Trayectoria técnica desde el 04 de noviembre de 1996.</h2>
+            <p class="hero-story-desc" data-321-node="txt-20">
+              Alternativa superior frente al reemplazo costoso de autopartes nuevas, conservando tolerancias de fábrica y firmeza mecánica para vehículos particulares, concesionarios y flotas.
             </p>
-            <a href="#cotizar" class="link-doted-black" data-321-orig-href="#cotizar" data-321-node="txt-12">SOLICITAR EVALUACIÓN</a>
-          </div>
-          <div class="tips-image">
-            <img src="assets/img/taller-precision.webp" alt="Técnico especialista soldando autoparte plástica con equipo térmico en el taller REBIPLAST" width="900" height="540" decoding="sync" data-321-img="img-1">
-          </div>
-        </div>
-
-        <div class="logos-wrapper" aria-label="Certificaciones y trayectoria">
-          <img src="assets/img/badge-1.svg" alt="Primer Taller Certificado por CESVI Argentina" width="220" height="62" data-321-img="img-2">
-          <img src="assets/img/badge-2.svg" alt="Empresa Peruana del Año Mype 2018" width="220" height="62" data-321-img="img-3">
-          <img src="assets/img/badge-3.svg" alt="Empresa Peruana del Año Mype 2019" width="220" height="62" data-321-img="img-4">
-          <img src="assets/img/badge-4.svg" alt="Trayectoria formal desde 1996" width="220" height="62" data-321-img="img-5">
-          <img src="assets/img/badge-5.svg" alt="Garantía escrita certificada" width="220" height="62" data-321-img="img-6">
-          <img src="assets/img/badge-6.svg" alt="100% Especialistas en Autopartes Plásticas" width="220" height="62" data-321-img="img-7">
-        </div>
-
-        <div id="especialidad" class="section-wrapper mirror">
-          <div class="book-text mirror">
-            <div class="over-wrapper">
-              <div class="vertical-line"></div>
-              <p class="over-green" data-321-node="txt-13">Especialidad y Calidad</p>
+            <div class="hero-badges-row">
+              <span class="hero-badge">RUC 20381492371</span>
+              <span class="hero-badge">Empresa Peruana del Año Mype 2018 y 2019</span>
             </div>
-            <h3 data-321-node="txt-14">Dedicación exclusiva y mejora continua</h3>
-            <p class="margin-bottom-medium" data-321-node="txt-15">
-              Nuestro objetivo es la preparación constante, dedicándonos exclusivamente a la reparación de autopartes plásticas. La Gerencia de REBIPLAST mantiene un firme compromiso con la calidad, cumpliendo los requisitos legales y superando las expectativas de cada cliente.
+          </div>
+        </div>
+
+        <!-- Escena 2: CESVI + CLEAS -->
+        <div class="hero-scene" data-hero-scene="2">
+          <div class="hero-story-card">
+            <span class="hero-kicker" data-321-node="txt-21">RED EXCLUSIVA CESVI ARGENTINA | 30 AÑOS</span>
+            <h2 class="hero-story-title" data-321-node="txt-22">Centro Certificado · Registro Nº 1804.</h2>
+            <p class="hero-story-desc" data-321-node="txt-23">
+              Acreditados como Centro de Reparación de piezas plásticas para el período Septiembre 2026 – Agosto 2027, con atención preferencial CLEAS e idoneidad verificable.
             </p>
-            <div class="buy-wrapper">
-              <a href="#cotizar" class="dodger-blue-button w-button" data-321-orig-href="#cotizar" data-321-node="txt-16">Solicitar Cotización</a>
-              <a href="#logros" class="link-doted-black" data-321-orig-href="#logros" data-321-node="txt-17">VER MISIÓN Y VALORES</a>
+            <div class="hero-badges-row">
+              <span class="hero-badge">Atención Preferencial CLEAS</span>
+              <span class="hero-badge">Vigencia: Set 2026 – Ago 2027</span>
             </div>
           </div>
-          <div class="book-image">
-            <img src="assets/img/certificacion-manual.webp" alt="Kit de precisión, probeta de polímero soldado y soporte automotriz restaurado por REBIPLAST" width="640" height="760" data-321-img="img-8">
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <span>Desliza para explorar</span>
+        <div class="hero-dots">
+          <span class="hero-dot is-active" data-hero-dot></span>
+          <span class="hero-dot" data-hero-dot></span>
+          <span class="hero-dot" data-hero-dot></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tarjetas de respaldo visibles en móvil sin solapar el navbar -->
+    <div class="hero-mobile-credentials">
+      <div class="mobile-cred-card">
+        <h2>Desde 1996 · RUC 20381492371</h2>
+        <p>Más de tres décadas recuperando piezas plásticas automotrices en San Miguel, Lima, galardonados como Empresa Peruana del Año Mype 2018 y 2019.</p>
+      </div>
+      <div class="mobile-cred-card">
+        <h2>CESVI Argentina · Registro Nº 1804</h2>
+        <p>Red Exclusiva de Talleres Certificados (Septiembre 2026 – Agosto 2027) con atención preferencial CLEAS.</p>
+      </div>
+    </div>
+  </section>
+
+  <main id="contenido-principal">
+    <!-- Sección 1: Desplazamiento Horizontal (#areas) -->
+    <section class="horizontal-scroll" id="areas" data-321-sec="sec-1">
+      <div class="horizontal-sticky">
+        <div class="horizontal-header">
+          <div>
+            <span class="section-eyebrow" data-321-node="txt-24">LÍNEAS DE REPARACIÓN</span>
+            <h2 class="heading-section" data-321-node="txt-25">Especialidades de Taller</h2>
+          </div>
+
+          <div class="horizontal-progress-wrap">
+            <div class="horizontal-progress-bar" aria-hidden="true">
+              <div class="horizontal-progress-fill" id="horizontal-progress"></div>
+            </div>
+            <div class="horizontal-nav-btns">
+              <button type="button" class="circle-arrow-btn" data-horiz-prev aria-label="Anterior tarjeta">&larr;</button>
+              <button type="button" class="circle-arrow-btn" data-horiz-next aria-label="Siguiente tarjeta">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="horizontal-viewport" id="horizontal-viewport">
+          <div class="horizontal-track" id="horizontal-track">
+            <article class="area-card">
+              <div class="area-card-img-box">
+                <img src="assets/img/esp-parachoques.webp" alt="Parachoques automotriz restaurado en acabado verde esmeralda" class="area-card-img" width="800" height="800" decoding="sync" data-321-img="img-1">
+              </div>
+              <div class="area-card-body">
+                <div class="area-card-num" data-321-node="txt-26">01 / ESTRUCTURA EXTERIOR</div>
+                <h3 class="area-card-title" data-321-node="txt-27">Parachoques</h3>
+                <p class="area-card-desc" data-321-node="txt-28">Reparación estructural de quiebres, abolladuras y guías de encastre respetando las líneas exactas del vehículo.</p>
+              </div>
+            </article>
+
+            <article class="area-card">
+              <div class="area-card-img-box">
+                <img src="assets/img/esp-faros.webp" alt="Faro LED moderno con pestañas de fijación reconstruidas" class="area-card-img" width="800" height="800" decoding="sync" data-321-img="img-2">
+              </div>
+              <div class="area-card-body">
+                <div class="area-card-num" data-321-node="txt-29">02 / ÓPTICA AUTOMOTRIZ</div>
+                <h3 class="area-card-title" data-321-node="txt-30">Faros y Soportes</h3>
+                <p class="area-card-desc" data-321-node="txt-31">Reconstrucción de pestañas rotas y carcasas traseras con alineación firme para evitar filtraciones.</p>
+              </div>
+            </article>
+
+            <article class="area-card">
+              <div class="area-card-img-box">
+                <img src="assets/img/esp-soldadura.webp" alt="Especialista aplicando soldadura térmica con varilla de polipropileno" class="area-card-img" width="800" height="800" decoding="sync" data-321-img="img-3">
+              </div>
+              <div class="area-card-body">
+                <div class="area-card-num" data-321-node="txt-32">03 / FUSIÓN DE POLÍMEROS</div>
+                <h3 class="area-card-title" data-321-node="txt-33">Soldadura Técnica</h3>
+                <p class="area-card-desc" data-321-node="txt-34">Termofusión por aporte compatible (PP, ABS, PC, PA) con malla de refuerzo interior de alta resistencia.</p>
+              </div>
+            </article>
+
+            <article class="area-card">
+              <div class="area-card-img-box">
+                <img src="assets/img/taller-real-cesvi.webp" alt="Técnico de REBIPLAST evaluando y trabajando sobre pieza plástica en taller certificado CESVI" class="area-card-img" width="1000" height="750" decoding="sync" data-321-img="img-4">
+              </div>
+              <div class="area-card-body">
+                <div class="area-card-num" data-321-node="txt-35">04 / CENTRO ACREDITADO</div>
+                <h3 class="area-card-title" data-321-node="txt-36">Estándar CESVI Nº 1804</h3>
+                <p class="area-card-desc" data-321-node="txt-37">Equipamiento homologado, procedimientos auditados por CESVI Argentina y atención preferencial CLEAS.</p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Franja intermedia -->
-    <section class="step" aria-label="Compromiso técnico" data-321-bg="bg-1">
-      <div class="main-content step-content">
-        <h2 class="white-heading no-margin" data-321-node="txt-18">Tecnología, técnica certificada y garantía real en cada autoparte</h2>
+    <!-- Sección 2: Lista Numerada de Servicios + Ventanas Detalle (#servicios) -->
+    <section class="services-section" id="servicios" data-321-sec="sec-2">
+      <div class="wrap">
+        <div class="services-intro">
+          <div>
+            <span class="section-eyebrow" data-321-node="txt-38">ALCANCE TÉCNICO</span>
+            <h2 class="heading-section" data-321-node="txt-39">Nuestros Servicios</h2>
+          </div>
+          <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar" data-321-node="txt-40">Solicitar evaluación</a>
+        </div>
+
+        <div class="services-list">
+          <button type="button" class="service-row" data-open-modal="modal-srv-1">
+            <div>
+              <h3 class="service-row-title" data-321-node="txt-41">Reparación Integral de Parachoques</h3>
+              <p class="service-row-sub">
+                <span>Termofusión, reconstrucción de faltantes y alineación de fijaciones</span>
+                <span class="service-row-link">Ver alcance &rarr;</span>
+              </p>
+            </div>
+            <span class="service-row-num">1</span>
+          </button>
+
+          <button type="button" class="service-row" data-open-modal="modal-srv-2">
+            <div>
+              <h3 class="service-row-title" data-321-node="txt-42">Faros, Mica y Pestañas de Sujeción</h3>
+              <p class="service-row-sub">
+                <span>Anclajes originales reconstruidos para conjuntos halógenos, Xenón y LED</span>
+                <span class="service-row-link">Ver alcance &rarr;</span>
+              </p>
+            </div>
+            <span class="service-row-num">2</span>
+          </button>
+
+          <button type="button" class="service-row" data-open-modal="modal-srv-3">
+            <div>
+              <h3 class="service-row-title" data-321-node="txt-43">Parrillas, Carcasas de Espejos y Molduras</h3>
+              <p class="service-row-sub">
+                <span>Recuperación geométrica exacta conservando el acabado y encastre OEM</span>
+                <span class="service-row-link">Ver alcance &rarr;</span>
+              </p>
+            </div>
+            <span class="service-row-num">3</span>
+          </button>
+
+          <button type="button" class="service-row" data-open-modal="modal-srv-4">
+            <div>
+              <h3 class="service-row-title" data-321-node="txt-44">Tableros, Tolvas, Zócalos y Difusores</h3>
+              <p class="service-row-sub">
+                <span>Refuerzo estructural oculto en plásticos internos y bajos del vehículo</span>
+                <span class="service-row-link">Ver alcance &rarr;</span>
+              </p>
+            </div>
+            <span class="service-row-num">4</span>
+          </button>
+
+          <button type="button" class="service-row" data-open-modal="modal-srv-5">
+            <div>
+              <h3 class="service-row-title" data-321-node="txt-45">Convenios Talleres, Flotas y Atención CLEAS</h3>
+              <p class="service-row-sub">
+                <span>Atención corporativa formal (RUC 20381492371) y certificación Registro Nº 1804</span>
+                <span class="service-row-link">Ver alcance &rarr;</span>
+              </p>
+            </div>
+            <span class="service-row-num">5</span>
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Servicios y Soluciones -->
-    <section id="servicios" class="section">
-      <div class="main-content section-content">
-        <div class="pricing">
-          <div class="pricing-text">
-            <p class="overheading" data-321-node="txt-19">SOLUCIONES ESPECIALIZADAS</p>
-            <h3 class="no-margin" data-321-node="txt-20">Nuestros Servicios de Taller</h3>
+    <!-- Modales de detalle de servicios -->
+    <div id="modal-srv-1" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="m1-t">
+      <div class="cinema-modal-card">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+        <span class="modal-badge">SERVICIO 01</span>
+        <h3 id="m1-t" class="modal-title">Reparación Integral de Parachoques</h3>
+        <p class="modal-desc">Devolvemos la integridad estructural a parachoques delanteros y posteriores sin sacrificar la elasticidad ni el encaje con guardafangos y faros.</p>
+        <ul class="modal-bullets">
+          <li>Identificación exacta del polímero (PP, EPDM, ABS, TPO).</li>
+          <li>Termofusión por ambas caras con varilla del mismo material.</li>
+          <li>Reconstrucción de ojales y guías laterales de anclaje.</li>
+        </ul>
+        <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Solicitar evaluación por correo</a>
+      </div>
+    </div>
+
+    <div id="modal-srv-2" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="m2-t">
+      <div class="cinema-modal-card">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+        <span class="modal-badge">SERVICIO 02</span>
+        <h3 id="m2-t" class="modal-title">Faros, Mica y Pestañas de Sujeción</h3>
+        <p class="modal-desc">Una pestaña quebrada no obliga a comprar un faro LED completo. Reconstruimos patas, bases y sellos conservando el haz de luz y hermeticidad.</p>
+        <ul class="modal-bullets">
+          <li>Refuerzo interno de soporte con carga mecánica comprobada.</li>
+          <li>Sellado técnico preventivo contra humedad y polvo.</li>
+          <li>Verificación de nivelación y encastre en carrocería.</li>
+        </ul>
+        <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Solicitar evaluación por correo</a>
+      </div>
+    </div>
+
+    <div id="modal-srv-3" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="m3-t">
+      <div class="cinema-modal-card">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+        <span class="modal-badge">SERVICIO 03</span>
+        <h3 id="m3-t" class="modal-title">Parrillas, Carcasas de Espejos y Molduras</h3>
+        <p class="modal-desc">Restauración milimétrica de componentes frontales, rejillas tipo panal y carcasas de retrovisores afectados por impactos urbanos o roces.</p>
+        <ul class="modal-bullets">
+          <li>Recuperación de aristas, soportes de sensores y cámaras frontales.</li>
+          <li>Ensamblaje firme de espejos y molduras laterales.</li>
+        </ul>
+        <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Solicitar evaluación por correo</a>
+      </div>
+    </div>
+
+    <div id="modal-srv-4" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="m4-t">
+      <div class="cinema-modal-card">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+        <span class="modal-badge">SERVICIO 04</span>
+        <h3 id="m4-t" class="modal-title">Tableros, Tolvas, Zócalos y Difusores</h3>
+        <p class="modal-desc">Solución especializada para protectores inferiores, guardabarros plásticos, estribos, difusores y tableros técnicos.</p>
+        <ul class="modal-bullets">
+          <li>Malla estructural inoxidable encapsulada en áreas sometidas a vibración.</li>
+          <li>Alineación de puntos de fijación con chasis y bajos.</li>
+        </ul>
+        <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Solicitar evaluación por correo</a>
+      </div>
+    </div>
+
+    <div id="modal-srv-5" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="m5-t">
+      <div class="cinema-modal-card">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar">&times;</button>
+        <span class="modal-badge">SERVICIO 05 · CORPORATIVO</span>
+        <h3 id="m5-t" class="modal-title">Talleres, Aseguradoras, Flotas y Atención CLEAS</h3>
+        <p class="modal-desc">Atendemos a talleres de planchado, aseguradoras y flotas corporativas con facturación formal y respaldo CESVI Argentina.</p>
+        <ul class="modal-bullets">
+          <li>Registro CESVI Argentina Nº 1804 vigente Septiembre 2026 – Agosto 2027.</li>
+          <li>Atención preferencial CLEAS · Red Exclusiva de Talleres Certificados.</li>
+          <li>Ahorro real frente al costo de repuestos de importación.</li>
+        </ul>
+        <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Coordinar por correo</a>
+      </div>
+    </div>
+
+    <!-- Sección 3: Transición de Fondo + Cortinas Deslizantes en Imágenes + Parallax (#proceso) -->
+    <section class="change-bg-wrap is-dark" id="proceso" data-321-sec="sec-3">
+      <div class="wrap">
+        <div class="process-header">
+          <span class="section-eyebrow section-eyebrow--dark" data-321-node="txt-46">INGENIERÍA EN POLÍMEROS</span>
+          <h2 class="heading-section heading-section--dark" data-321-node="txt-47">No reemplazamos lo que podemos restaurar con precisión.</h2>
+          <p class="process-lead" data-321-node="txt-48">
+            Cada pieza plástica responde a fórmulas térmicas y mecánicas distintas. Nuestro procedimiento estandarizado asegura unión molecular homogénea sin debilitar la pieza.
+          </p>
+        </div>
+
+        <div class="curtain-duo">
+          <div>
+            <div class="curtain-box" data-curtain-box>
+              <img src="assets/img/taller-real-cesvi.webp" alt="Técnico de REBIPLAST calibrando superficie de parachoques automotriz en taller" class="curtain-img" width="1000" height="750" decoding="sync" data-321-img="img-5">
+              <div class="curtain-shutter" data-curtain-shutter aria-hidden="true"></div>
+            </div>
+            <p class="curtain-caption" data-321-node="txt-49">Taller equipado para preparación y fusión controlada en San Miguel, Lima.</p>
           </div>
 
-          <div class="pricing-wrapper">
-            <article class="pricing-box individual">
-              <div class="pricing-inner">
-                <p class="box-over" data-321-node="txt-21">REPARACIÓN PUNTUAL</p>
-                <h3 data-321-node="txt-22">Parachoques<br>y Faros</h3>
-                <ul class="list w-list-unstyled">
-                  <li class="list-item" data-321-node="txt-23">Soldadura técnica en fisuras y roturas</li>
-                  <li class="list-item" data-321-node="txt-24">Recuperación de pestañas y soportes</li>
-                  <li class="list-item" data-321-node="txt-25">Alineación exacta a anclajes originales</li>
-                  <li data-321-node="txt-26">Certificación de garantía por pieza</li>
-                </ul>
-                <a href="#cotizar" class="link-doted-black" data-321-orig-href="#cotizar" data-321-node="txt-27">COTIZAR PIEZA</a>
-              </div>
-              <img src="assets/img/shape-1.svg" alt="" class="box-shape" aria-hidden="true" data-321-img="img-9">
-            </article>
+          <div>
+            <div class="curtain-box" data-curtain-box>
+              <img src="assets/img/certificacion-cesvi.webp" alt="Control de calidad y medición de polímero automotriz con calibrador digital" class="curtain-img" width="1000" height="667" decoding="sync" data-321-img="img-6">
+              <div class="curtain-shutter" data-curtain-shutter aria-hidden="true"></div>
+            </div>
+            <p class="curtain-caption" data-321-node="txt-50">Inspección técnica de tolerancias, rigidez y compatibilidad polimérica.</p>
+          </div>
+        </div>
 
-            <article class="pricing-box group">
-              <div class="pricing-inner">
-                <p class="box-over" data-321-node="txt-28">SERVICIO INTEGRAL</p>
-                <h3 data-321-node="txt-29">Reconstrucción<br>Total</h3>
-                <ul class="list w-list-unstyled">
-                  <li class="list-item" data-321-node="txt-30">Diagnóstico especializado sin compromisos</li>
-                  <li class="list-item" data-321-node="txt-31">Parachoques, parrillas, espejos y molduras</li>
-                  <li class="list-item" data-321-node="txt-32">Restauración de tableros, tolvas y zócalos</li>
-                  <li data-321-node="txt-33">Procedimiento certificado CESVI Argentina</li>
-                </ul>
-                <a href="#cotizar" class="link-doted-black" data-321-orig-href="#cotizar" data-321-node="txt-34">EVALUAR AHORA</a>
-              </div>
-              <img src="assets/img/shape-2.svg" alt="" class="box-shape" aria-hidden="true" data-321-img="img-10">
-            </article>
+        <div class="parallax-frame">
+          <img src="assets/img/taller-precision.webp" alt="Soldadura térmica de precisión sobre parachoques automotriz en REBIPLAST" class="parallax-img" id="process-parallax-img" width="1000" height="667" decoding="sync" data-321-img="img-7">
+        </div>
+      </div>
+    </section>
 
-            <article class="pricing-box couples">
-              <div class="pricing-inner">
-                <p class="box-over" data-321-node="txt-35">FLOTAS Y TALLERES</p>
-                <h3 data-321-node="txt-36">Sector<br>Corporativo</h3>
-                <ul class="list w-list-unstyled">
-                  <li class="list-item" data-321-node="txt-37">Convenios para talleres y aseguradoras</li>
-                  <li class="list-item" data-321-node="txt-38">Precios competitivos frente al reemplazo</li>
-                  <li class="list-item" data-321-node="txt-39">Atención empresarial formal (RUC 20381492371)</li>
-                  <li data-321-node="txt-40">Seguimiento personalizado y entrega puntual</li>
-                </ul>
-                <a href="#cotizar" class="link-doted-black" data-321-orig-href="#cotizar" data-321-node="txt-41">HABLAR CON ASESOR</a>
+    <!-- Sección 4: Pasos de Trabajo (#como-trabajamos) -->
+    <section class="how-it-work-section" id="como-trabajamos" data-321-sec="sec-4">
+      <div class="wrap">
+        <span class="section-eyebrow section-eyebrow--dark" data-321-node="txt-51">METODOLOGÍA REBIPLAST</span>
+        <h2 class="heading-section heading-section--dark" data-321-node="txt-52">Así Trabajamos.</h2>
+
+        <div class="steps-grid">
+          <article class="step-card" data-step-reveal>
+            <div class="step-num" data-321-node="txt-53">01</div>
+            <h3 class="step-title" data-321-node="txt-54">Evaluación y Clasificación del Polímero</h3>
+            <p class="step-desc" data-321-node="txt-55">Identificamos la resina base de tu parachoques, faro o carcasa y te enviamos un diagnóstico claro por correo.</p>
+          </article>
+
+          <article class="step-card" data-step-reveal>
+            <div class="step-num" data-321-node="txt-56">02</div>
+            <h3 class="step-title" data-321-node="txt-57">Soldadura Térmica y Refuerzo Interior</h3>
+            <p class="step-desc" data-321-node="txt-58">Fusionamos ambos planos con aporte técnico y refuerzo interno donde la geometría soporta mayor vibración o carga.</p>
+          </article>
+
+          <article class="step-card" data-step-reveal>
+            <div class="step-num" data-321-node="txt-59">03</div>
+            <h3 class="step-title" data-321-node="txt-60">Ajuste Dimensional bajo Criterio CESVI</h3>
+            <p class="step-desc" data-321-node="txt-61">Verificamos encastres, soportes y luces de carrocería siguiendo prácticas certificadas de reparación de piezas plásticas.</p>
+          </article>
+
+          <article class="step-card" data-step-reveal>
+            <div class="step-num" data-321-node="txt-62">04</div>
+            <h3 class="step-title" data-321-node="txt-63">Entrega Puntual con Garantía Certificada</h3>
+            <p class="step-desc" data-321-node="txt-64">Entregamos tu autoparte lista para montaje o cabina de pintura, respaldada por nuestra garantía escrita desde 1996.</p>
+          </article>
+        </div>
+
+        <div class="enjoy-banner">
+          <h3 class="heading-enjoy" data-321-node="txt-65">Pieza original recuperada.</h3>
+          <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar" data-321-node="txt-66">Enviar consulta hoy</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 5: Certificado Oficial CESVI Argentina + CLEAS (#certificacion) -->
+    <section class="featured-section" id="certificacion" data-321-sec="sec-5">
+      <div class="wrap">
+        <div class="cert-grid">
+          <button type="button" class="cert-frame-btn" data-open-modal="modal-certificado" aria-label="Ampliar certificado oficial CESVI Argentina Registro 1804">
+            <img src="assets/img/certificado-cesvi-oficial.webp" alt="Certificado oficial CESVI Argentina otorgado a REBIPLAST E.I.R.L. Registro N° 1804 vigente Septiembre 2026 - Agosto 2027" width="1200" height="849" decoding="sync" data-321-img="img-8">
+            <span class="cert-zoom-chip">Ampliar certificado</span>
+          </button>
+
+          <div>
+            <span class="section-eyebrow section-eyebrow--dark" data-321-node="txt-67">ACREDITACIÓN INTERNACIONAL VIGENTE</span>
+            <h2 class="heading-section heading-section--dark" data-321-node="txt-68">Certificado Oficial CESVI Argentina.</h2>
+
+            <div class="cert-list">
+              <div class="cert-item" data-321-node="txt-69">
+                <strong>Categoría oficial:</strong> Centro de Reparación de piezas plásticas · Red Exclusiva Talleres Certificados (CESVI Argentina | 30 Años).
               </div>
-              <img src="assets/img/shape-3.svg" alt="" class="box-shape" aria-hidden="true" data-321-img="img-11">
-            </article>
+              <div class="cert-item" data-321-node="txt-70">
+                <strong>Registro Nº 1804 · Vigencia:</strong> Septiembre 2026 – Agosto 2027, corroborable directamente en www.cesvi.com.ar.
+              </div>
+              <div class="cert-item" data-321-node="txt-71">
+                <strong>Atención preferencial CLEAS:</strong> Idoneidad, capacitación técnica y equipamiento requerido acreditados en cada práctica.
+              </div>
+              <div class="cert-item" data-321-node="txt-72">
+                <strong>Trayectoria nacional:</strong> Premiados como Empresa Peruana del Año en la categoría Mype durante 2018 y 2019.
+              </div>
+            </div>
+
+            <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar" data-321-node="txt-73">Cotizar servicio certificado</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Logros, Misión, Visión y Valores (Slider 50/50) -->
-    <section id="logros" class="testimonials" aria-label="Logros, misión, visión y valores">
-      <div class="half half-slider">
-        <div class="testimonial-slider" data-reb-slider tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Logros, Misión, Visión y Valores de REBIPLAST">
-          <div class="w-slider-mask">
-            <div class="slide is-active" data-reb-slide aria-hidden="false">
-              <img src="assets/img/quote.svg" alt="" class="quotation-mark" aria-hidden="true" data-321-img="img-12">
-              <h4 data-321-node="txt-42">Primer Taller Certificado por CESVI Argentina</h4>
-              <p class="quote" data-321-node="txt-43">
-                Reconocidos con la certificación como “Primer Taller Certificado de Reparación de Piezas Plásticas” por CESVI Argentina y premiados como “Empresa Peruana del Año” en la categoría Mype durante los años 2018 y 2019.
-              </p>
-              <p class="author" data-321-node="txt-44">LOGROS Y CERTIFICACIONES</p>
-            </div>
+    <!-- Lightbox Certificado CESVI -->
+    <div id="modal-certificado" class="cinema-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Certificado oficial CESVI Argentina REBIPLAST E.I.R.L.">
+      <div class="cinema-modal-card cinema-modal-card--wide">
+        <button type="button" class="cinema-modal-close" data-close-modal aria-label="Cerrar certificado">&times;</button>
+        <img src="assets/img/certificado-cesvi-oficial.webp" alt="Certificado CESVI Argentina REBIPLAST E.I.R.L. Registro N° 1804 Septiembre 2026 - Agosto 2027" width="1200" height="849" style="border-radius:8px;">
+      </div>
+    </div>
 
-            <div class="slide" data-reb-slide aria-hidden="true">
-              <img src="assets/img/quote.svg" alt="" class="quotation-mark" aria-hidden="true" data-321-img="img-13">
-              <h4 data-321-node="txt-45">Misión y Visión Institucional</h4>
-              <p class="quote" data-321-node="txt-46">
-                Misión: Generar satisfacción en nuestros clientes a precios competitivos brindando certificación de garantía y servicio personalizado. Visión: Ser el proveedor líder y preferido en el mercado peruano, expandiendo sedes en todo el país.
-              </p>
-              <p class="author" data-321-node="txt-47">PROPÓSITO REBIPLAST E.I.R.L.</p>
-            </div>
+    <!-- Sección 6: Baraja de Fotos Apiladas + Misión, Visión y Valores (#valores) -->
+    <section class="review-section" id="valores" data-321-sec="sec-6">
+      <div class="wrap">
+        <span class="section-eyebrow" data-321-node="txt-74">FILOSOFÍA REBIPLAST E.I.R.L.</span>
+        <h2 class="heading-section" data-321-node="txt-75">Principios que respaldan cada entrega.</h2>
 
-            <div class="slide" data-reb-slide aria-hidden="true">
-              <img src="assets/img/quote.svg" alt="" class="quotation-mark" aria-hidden="true" data-321-img="img-14">
-              <h4 data-321-node="txt-48">Principios que respaldan cada entrega</h4>
-              <p class="quote" data-321-node="txt-49">
-                Trabajamos cada vehículo guiados por ocho pilares éticos y técnicos que nuestros clientes comprueban en cada servicio: honestidad, responsabilidad, solidaridad, transparencia, liderazgo, orden, reciprocidad y disciplina.
-              </p>
-              <p class="author" data-321-node="txt-50">NUESTROS VALORES</p>
+        <div class="deck-layout">
+          <div class="deck-stack" id="deck-stack" title="Haz clic o desliza para cambiar de fotografía">
+            <div class="deck-card" data-deck-card>
+              <img src="assets/img/proc-diagnostico.webp" alt="Diagnóstico técnico de alineación de faro y parachoques" width="800" height="800" decoding="sync" data-321-img="img-9">
+            </div>
+            <div class="deck-card" data-deck-card>
+              <img src="assets/img/proc-reconstruccion.webp" alt="Malla estructural fusionada en interior de autoparte plástica" width="800" height="800" decoding="sync" data-321-img="img-10">
+            </div>
+            <div class="deck-card" data-deck-card>
+              <img src="assets/img/proc-garantia.webp" alt="Acabado final limpio en parachoques y faro LED restaurados" width="800" height="800" decoding="sync" data-321-img="img-11">
+            </div>
+            <div class="deck-card" data-deck-card>
+              <img src="assets/img/logros-taller.webp" alt="Calibrador y probeta de ensayo polimérico REBIPLAST" width="1000" height="667" decoding="sync" data-321-img="img-12">
             </div>
           </div>
 
-          <div class="slider-controls">
-            <button type="button" class="slider-btn" data-reb-prev aria-label="Diapositiva anterior">
-              <img src="assets/img/arrow-left.svg" alt="" aria-hidden="true" data-321-img="img-15">
+          <div class="quote-panel">
+            <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+
+            <div class="quote-slide is-active" data-quote-slide>
+              <p class="quote-text" data-321-node="txt-76">
+                Nuestra Misión: Generar satisfacción en nuestros clientes a precios competitivos brindando certificación de garantía y servicio personalizado en cada pieza reparada.
+              </p>
+              <div class="quote-author" data-321-node="txt-77">MISIÓN INSTITUCIONAL · DESDE 1996</div>
+            </div>
+
+            <div class="quote-slide" data-quote-slide>
+              <p class="quote-text" data-321-node="txt-78">
+                Nuestra Visión: Ser el proveedor líder y preferido en reparación de autopartes plásticas del mercado peruano, expandiendo sedes de excelencia técnica en todo el país.
+              </p>
+              <div class="quote-author" data-321-node="txt-79">VISIÓN · REBIPLAST E.I.R.L.</div>
+            </div>
+
+            <div class="quote-slide" data-quote-slide>
+              <p class="quote-text" data-321-node="txt-80">
+                Nuestros ocho valores guían cada trabajo: honestidad, responsabilidad, solidaridad, transparencia, liderazgo, orden, reciprocidad y disciplina.
+              </p>
+              <div class="quote-author" data-321-node="txt-81">8 VALORES FUNDAMENTALES</div>
+            </div>
+
+            <div class="quote-slide" data-quote-slide>
+              <p class="quote-text" data-321-node="txt-82">
+                Registro CESVI Argentina Nº 1804 vigente Septiembre 2026 – Agosto 2027, con atención preferencial CLEAS y doble reconocimiento Empresa Peruana del Año Mype (2018 y 2019).
+              </p>
+              <div class="quote-author" data-321-node="txt-83">CESVI ARGENTINA | RED EXCLUSIVA CLEAS</div>
+            </div>
+
+            <div class="deck-controls">
+              <button type="button" class="circle-arrow-btn" data-deck-prev aria-label="Anterior tarjeta">&larr;</button>
+              <div class="deck-dots" role="tablist" aria-label="Seleccionar tarjeta">
+                <button type="button" class="deck-dot is-active" data-deck-dot aria-label="Misión" aria-selected="true"></button>
+                <button type="button" class="deck-dot" data-deck-dot aria-label="Visión" aria-selected="false"></button>
+                <button type="button" class="deck-dot" data-deck-dot aria-label="Valores" aria-selected="false"></button>
+                <button type="button" class="deck-dot" data-deck-dot aria-label="CESVI 1804" aria-selected="false"></button>
+              </div>
+              <button type="button" class="circle-arrow-btn" data-deck-next aria-label="Siguiente tarjeta">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección 7: Galería Deslizable Horizontal (#galeria) -->
+    <section class="instagram-section" id="galeria" data-321-sec="sec-7">
+      <div class="wrap">
+        <div class="gallery-head">
+          <div>
+            <span class="section-eyebrow" data-321-node="txt-84">PORTAFOLIO VISUAL</span>
+            <h2 class="heading-section" data-321-node="txt-85">Precisión en Taller.</h2>
+          </div>
+
+          <div class="gallery-arrows">
+            <button type="button" class="long-arrow-btn" data-gallery-prev aria-label="Desplazar galería a la izquierda">
+              <img src="assets/img/arrow-long-left.svg" alt="" width="48" height="14">
             </button>
-            <div class="slider-dots" role="tablist" aria-label="Seleccionar diapositiva">
-              <button type="button" class="slider-dot is-active" data-reb-dot aria-label="Ver Logros" aria-selected="true"></button>
-              <button type="button" class="slider-dot" data-reb-dot aria-label="Ver Misión y Visión" aria-selected="false"></button>
-              <button type="button" class="slider-dot" data-reb-dot aria-label="Ver Valores" aria-selected="false"></button>
-            </div>
-            <button type="button" class="slider-btn" data-reb-next aria-label="Siguiente diapositiva">
-              <img src="assets/img/arrow-right.svg" alt="" aria-hidden="true" data-321-img="img-16">
+            <button type="button" class="long-arrow-btn" data-gallery-next aria-label="Desplazar galería a la derecha">
+              <img src="assets/img/arrow-long-right.svg" alt="" width="48" height="14">
             </button>
           </div>
         </div>
       </div>
 
-      <div class="half half-photo">
-        <img src="assets/img/logros-taller.webp" alt="Acabado final de parachoques automotriz y faro LED tras reparación profesional en REBIPLAST" width="900" height="600" data-321-img="img-17">
+      <div class="gallery-rail" id="gallery-rail">
+        <div class="gallery-item"><img src="assets/img/taller-real-cesvi.webp" alt="Técnico operando herramientas en banco de taller certificado REBIPLAST" width="1000" height="750" decoding="sync" data-321-img="img-14"></div>
+        <div class="gallery-item"><img src="assets/img/esp-parachoques.webp" alt="Parachoques verde bosque restaurado" width="800" height="800" decoding="sync" data-321-img="img-15"></div>
+        <div class="gallery-item"><img src="assets/img/esp-faros.webp" alt="Óptica LED con soportes poliméricos reconstruidos" width="800" height="800" decoding="sync" data-321-img="img-16"></div>
+        <div class="gallery-item"><img src="assets/img/esp-soldadura.webp" alt="Termofusión controlada de grietas plásticas" width="800" height="800" decoding="sync" data-321-img="img-17"></div>
+        <div class="gallery-item"><img src="assets/img/proc-diagnostico.webp" alt="Revisión con luz de inspección en carrocería" width="800" height="800" decoding="sync" data-321-img="img-18"></div>
+        <div class="gallery-item"><img src="assets/img/proc-reconstruccion.webp" alt="Malla estructural fusionada en cara interna" width="800" height="800" decoding="sync" data-321-img="img-19"></div>
+        <div class="gallery-item"><img src="assets/img/proc-garantia.webp" alt="Vehículo terminado tras restauración en REBIPLAST" width="800" height="800" decoding="sync" data-321-img="img-20"></div>
       </div>
     </section>
 
-    <!-- Formulario de Cotización -->
-    <section id="cotizar" class="booking">
-      <div class="main-content booking-content">
-        <div class="booking-wrapper">
-          <div class="booking-text">
-            <p class="overheading" data-321-node="txt-51">DIAGNÓSTICO Y PRESUPUESTO</p>
-            <h3 class="no-margin" data-321-node="txt-52">Cotiza tu reparación hoy</h3>
+    <!-- Sección 8: Contacto y Formulario Funcional por Correo vía Resend (#cotizar) -->
+    <section class="contact-section" id="cotizar" data-321-sec="sec-8">
+      <div class="wrap">
+        <div class="contact-grid">
+          <div class="contact-info-card">
+            <div>
+              <span class="section-eyebrow" data-321-node="txt-86">ATENCIÓN DIRECTA POR CORREO</span>
+              <h2 class="heading-section" data-321-node="txt-87">Cotiza tu reparación hoy.</h2>
+              <p class="contact-info-sub" data-321-node="txt-88">
+                Centralizamos evaluaciones, presupuestos y convenios CLEAS / flotas directamente en el correo oficial del taller.
+              </p>
+            </div>
+
+            <div class="contact-meta-list">
+              <div class="contact-meta-row">
+                <img src="assets/img/icon-map.svg" alt="" width="22" height="22" aria-hidden="true">
+                <span data-321-node="txt-89">Av. Universitaria Nro. 437, San Miguel, Lima</span>
+              </div>
+              <div class="contact-meta-row">
+                <img src="assets/img/icon-mail.svg" alt="" width="22" height="22" aria-hidden="true">
+                <span data-321-node="txt-90">contacto@rebiplast.com.pe</span>
+              </div>
+              <div class="contact-meta-row">
+                <img src="assets/img/icon-clock.svg" alt="" width="22" height="22" aria-hidden="true">
+                <span data-321-node="txt-91">Lun – Vie: 8:30 – 18:00 · Sáb: 9:00 – 13:00</span>
+              </div>
+              <div class="contact-meta-row">
+                <img src="assets/img/icon-building.svg" alt="" width="22" height="22" aria-hidden="true">
+                <span data-321-node="txt-92">REBIPLAST E.I.R.L. · RUC 20381492371 · CESVI Nº 1804</span>
+              </div>
+            </div>
           </div>
 
-          <div class="contact-form">
+          <div class="contact-form-card">
             <form id="quote-form" novalidate>
-              <div class="field-row">
-                <input class="text-field w-input" maxlength="160" name="name" id="reb-name" placeholder="Tu nombre o empresa" type="text" required>
-                <input class="text-field w-input" maxlength="160" name="email" id="reb-email" placeholder="Tu correo electrónico" type="email" required>
+              <div class="form-grid-row">
+                <div class="field-group">
+                  <label for="reb-name" class="field-label">Nombre o empresa</label>
+                  <input class="text-field" maxlength="160" name="name" id="reb-name" placeholder="Tu nombre o razón social" type="text" required>
+                </div>
+                <div class="field-group">
+                  <label for="reb-email" class="field-label">Correo electrónico</label>
+                  <input class="text-field" maxlength="160" name="email" id="reb-email" placeholder="nombre@correo.com" type="email" required>
+                </div>
               </div>
+
               <input type="text" name="hp_trap" id="reb-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;opacity:0;pointer-events:none;">
-              <textarea placeholder="Describe la pieza (ej. parachoques delantero roto, soporte de faro o espejo), marca y modelo del vehículo" maxlength="2000" id="reb-detail" name="detail" class="textarea w-input" required></textarea>
-              <button type="submit" class="dodger-blue-button w-button" data-321-node="txt-53">Enviar consulta por correo</button>
+
+              <div class="field-group">
+                <label for="reb-detail" class="field-label">Detalle de la pieza y vehículo</label>
+                <textarea class="textarea" maxlength="2000" name="detail" id="reb-detail" placeholder="Describe la autoparte (parachoques, soporte de faro, espejo, tablero), marca y modelo del vehículo o consulta de convenio" required></textarea>
+              </div>
+
+              <button type="submit" class="submit-button" data-321-node="txt-93">Enviar consulta por correo</button>
             </form>
+
             <div id="quote-feedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- Galería de Componentes Plásticos -->
-    <section class="stripe" aria-label="Autopartes que reparamos">
-      <div class="w-layout-grid grid">
-        <img src="assets/img/gal-1.webp" alt="Parachoques delantero automotriz restaurado" width="320" height="320" data-321-img="img-18">
-        <img src="assets/img/gal-2.webp" alt="Faro automotriz con pestañas de sujeción reconstruidas" width="320" height="320" data-321-img="img-19">
-        <img src="assets/img/gal-3.webp" alt="Parrilla frontal y carcasa de espejo retrovisor" width="320" height="320" data-321-img="img-20">
-        <img src="assets/img/gal-4.webp" alt="Soldadura térmica profesional en autoparte plástica" width="320" height="320" data-321-img="img-21">
-        <img src="assets/img/gal-5.webp" alt="Tolva protectora y carcasa automotriz reparada" width="320" height="320" data-321-img="img-22">
-        <img src="assets/img/gal-6.webp" alt="Difusor posterior y moldura plástica de precisión" width="320" height="320" data-321-img="img-23">
-        <img src="assets/img/gal-7.webp" alt="Faldón lateral y zócalo automotriz acabado en taller" width="320" height="320" data-321-img="img-24">
-        <img src="assets/img/gal-8.webp" alt="Técnico especialista soldando polímero automotriz" width="320" height="320" data-321-img="img-25">
-        <img src="assets/img/gal-9.webp" alt="Herramientas y probeta de ensayo de polímeros automotrices" width="320" height="320" data-321-img="img-26">
-      </div>
-    </section>
-
-    <!-- Barra de Datos de Contacto -->
-    <section class="contact" aria-label="Datos de contacto REBIPLAST">
-      <div class="main-content contact-content">
-        <div class="contact-inner">
-          <span class="link" data-321-node="txt-54">REBIPLAST E.I.R.L. · RUC 20381492371</span>
-          <a href="#cotizar" class="contact-telephone" data-321-orig-href="#cotizar" data-321-node="txt-55">Enviar consulta por correo</a>
-          <p class="contact-adress" data-321-node="txt-56">Av. Universitaria Nro. 437, San Miguel, Lima</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Franja Panorámica del Proceso y Taller -->
-    <section class="showcase-band" aria-label="Proceso de restauración en taller">
-      <img src="assets/img/panoramica-taller.webp" alt="Soldadura térmica, ensayo estructural de polímero y acabado final de autoparte plástica en REBIPLAST" width="1600" height="520" data-321-img="img-27">
-    </section>
   </main>
 
   <!-- Pie de página -->
-  <footer class="footer">
-    <div class="main-content footer-content">
-      <div class="footer-wrapper">
+  <footer class="footer" id="footer" data-321-sec="footer">
+    <div class="wrap">
+      <div class="footer-grid">
         <div>
-          <img src="assets/img/logo-rebiplast.svg" alt="REBIPLAST" class="simple-logo" width="210" height="44" data-321-img="img-28" data-321-role="logo">
-        </div>
-
-        <div>
-          <h5 class="white-heading" data-321-node="txt-57">REBIPLAST E.I.R.L.</h5>
-          <p class="margin-bottom-medium" data-321-node="txt-58">
-            Especialistas desde 1996 en reparación profesional de autopartes plásticas bajo estándares técnicos certificados y garantía real.
+          <a href="#home" aria-label="REBIPLAST Inicio">
+            <img src="assets/img/logo-rebiplast-light.svg" alt="REBIPLAST" width="195" height="41" data-321-img="img-13">
+          </a>
+          <p class="footer-summary" data-321-node="txt-94">
+            Especialistas desde 1996 en reparación certificada de autopartes plásticas · Centro de Reparación CESVI Argentina Registro Nº 1804 · Atención Preferencial CLEAS.
           </p>
-          <div class="social">
-            <a href="#inicio" class="link social" data-321-orig-href="#inicio" data-321-node="txt-59">INICIO</a>
-            <a href="#servicios" class="link social" data-321-orig-href="#servicios" data-321-node="txt-60">SERVICIOS</a>
-            <a href="#logros" class="link social" data-321-orig-href="#logros" data-321-node="txt-61">LOGROS</a>
-            <a href="#cotizar" class="link social" data-321-orig-href="#cotizar" data-321-node="txt-62">COTIZAR</a>
-          </div>
         </div>
 
+        <nav class="footer-nav" aria-label="Navegación pie de página">
+          <a href="#home">Inicio</a>
+          <a href="#areas">Especialidades</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#certificacion">Certificado CESVI Nº 1804</a>
+          <a href="#cotizar" data-321-orig-href="#cotizar">Cotizar por correo</a>
+        </nav>
+
         <div>
-          <div class="info">
-            <div>
-              <h6 class="white-heading margin-bottom-medium" data-321-node="txt-63">Horarios</h6>
-              <ul class="footer-list w-list-unstyled">
-                <li class="list-item" data-321-node="txt-64">Lun – Vie: 8:30 – 18:00</li>
-                <li class="list-item" data-321-node="txt-65">Sáb: 9:00 – 13:00</li>
-                <li data-321-node="txt-66">Dom: Cerrado</li>
-              </ul>
-            </div>
-            <div>
-              <h6 class="white-heading margin-bottom-medium" data-321-node="txt-67">Contacto</h6>
-              <ul class="footer-list w-list-unstyled">
-                <li class="list-item" data-321-node="txt-68">Av. Universitaria Nro. 437</li>
-                <li class="list-item" data-321-node="txt-69">San Miguel, Lima · Perú</li>
-                <li><a href="#cotizar" class="footer-number" data-321-node="txt-70">Ir al formulario de contacto</a></li>
-              </ul>
-            </div>
-          </div>
+          <span class="section-eyebrow">CONSULTAS DIRECTAS</span>
+          <p class="footer-summary" style="margin-top:0;margin-bottom:1.15rem;" data-321-node="txt-95">
+            Av. Universitaria Nro. 437, San Miguel, Lima<br>
+            contacto@rebiplast.com.pe
+          </p>
+          <a href="#cotizar" class="btn-editorial" data-321-orig-href="#cotizar">Ir al formulario</a>
         </div>
       </div>
 
-      <p class="footer-copy" data-321-node="txt-71">© 2026 REBIPLAST E.I.R.L. · RUC 20381492371 · Todos los derechos reservados.</p>
+      <div class="footer-bottom">
+        <span data-321-node="txt-96">© 2026 REBIPLAST E.I.R.L. · RUC 20381492371</span>
+        <span data-321-node="txt-97">Todos los derechos reservados · San Miguel, Lima, Perú</span>
+      </div>
     </div>
   </footer>
+
 </body>
 </html>

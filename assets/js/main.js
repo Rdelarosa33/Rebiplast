@@ -6,7 +6,41 @@
   var DEFAULT_TENANT_SLUG = "rebiplast";
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-  // 1. Navegación suave en anclas internas y enfoque directo en formulario #cotizar
+  var reduceMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // 1. Drawer menú accesible
+  var menuBtn = document.querySelector("[data-drawer-open]");
+  var closeDrawerBtn = document.querySelector("[data-drawer-close]");
+  var drawer = document.getElementById("nav-drawer");
+
+  function setDrawer(open) {
+    if (!drawer || !menuBtn) return;
+    drawer.classList.toggle("is-open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  if (menuBtn && drawer) {
+    menuBtn.addEventListener("click", function () {
+      setDrawer(!drawer.classList.contains("is-open"));
+    });
+  }
+  if (closeDrawerBtn) {
+    closeDrawerBtn.addEventListener("click", function () {
+      setDrawer(false);
+    });
+  }
+
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key === "Escape") {
+      setDrawer(false);
+      closeAllModals();
+    }
+  });
+
+  // 2. Navegación suave hacia anclas (incluyendo CTA hacia #cotizar)
   document.addEventListener("click", function (ev) {
     var link = ev.target.closest('a[href^="#"]');
     if (!link) return;
@@ -15,126 +49,346 @@
     var target = document.getElementById(hash.slice(1));
     if (!target) return;
     ev.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    setDrawer(false);
+    closeAllModals();
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     if (hash === "#cotizar") {
-      var nameEl = document.getElementById("reb-name");
-      if (nameEl) {
+      var nameInput = document.getElementById("reb-name");
+      if (nameInput) {
         window.setTimeout(function () {
           try {
-            nameEl.focus({ preventScroll: true });
+            nameInput.focus({ preventScroll: true });
           } catch (e) {}
         }, 450);
       }
     }
   });
 
-  // 2. Carrusel accesible de Logros, Misión, Visión y Valores
-  var slider = document.querySelector("[data-reb-slider]");
-  if (slider) {
-    var slides = Array.prototype.slice.call(
-      slider.querySelectorAll("[data-reb-slide]")
-    );
-    var dots = Array.prototype.slice.call(
-      slider.querySelectorAll("[data-reb-dot]")
-    );
-    var prevBtn = slider.querySelector("[data-reb-prev]");
-    var nextBtn = slider.querySelector("[data-reb-next]");
-    var current = 0;
-    var autoTimer = null;
-    var touchStartX = null;
-
-    function showSlide(nextIdx) {
-      if (!slides.length) return;
-      current = ((nextIdx % slides.length) + slides.length) % slides.length;
-      slides.forEach(function (slide, idx) {
-        var active = idx === current;
-        slide.classList.toggle("is-active", active);
-        slide.setAttribute("aria-hidden", active ? "false" : "true");
-      });
-      dots.forEach(function (dot, idx) {
-        var active = idx === current;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-selected", active ? "true" : "false");
-      });
+  // 3. Reproducción automática eficiente de video (pausa cuando sale de pantalla)
+  var heroVideo = document.getElementById("hero-video");
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.playsInline = true;
+    heroVideo.play().catch(function () {});
+    if ("IntersectionObserver" in window) {
+      var vidObs = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              heroVideo.play().catch(function () {});
+            } else {
+              heroVideo.pause();
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      vidObs.observe(heroVideo);
     }
+  }
 
-    function stopAuto() {
-      if (autoTimer) {
-        window.clearInterval(autoTimer);
-        autoTimer = null;
+  // 4. Modales de servicios y lightbox de certificado CESVI
+  function closeAllModals() {
+    document.querySelectorAll(".cinema-modal.is-open").forEach(function (m) {
+      m.classList.remove("is-open");
+      m.setAttribute("aria-hidden", "true");
+    });
+  }
+
+  document.addEventListener("click", function (ev) {
+    var opener = ev.target.closest("[data-open-modal]");
+    if (opener) {
+      var targetId = opener.getAttribute("data-open-modal");
+      var modal = targetId ? document.getElementById(targetId) : null;
+      if (modal) {
+        closeAllModals();
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
       }
+      return;
     }
 
-    function startAuto() {
-      stopAuto();
-      autoTimer = window.setInterval(function () {
-        showSlide(current + 1);
-      }, 12000);
+    var closer = ev.target.closest("[data-close-modal]");
+    if (closer) {
+      closeAllModals();
+      return;
     }
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function () {
-        showSlide(current - 1);
-        startAuto();
-      });
+    if (ev.target.classList && ev.target.classList.contains("cinema-modal")) {
+      closeAllModals();
     }
+  });
 
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function () {
-        showSlide(current + 1);
-        startAuto();
-      });
-    }
+  // 5. Motor unificado de desplazamientos y efectos (PC + móvil, 60fps via rAF)
+  var heroWrap = document.getElementById("home");
+  var heroScenes = Array.prototype.slice.call(
+    document.querySelectorAll("[data-hero-scene]")
+  );
+  var heroDots = Array.prototype.slice.call(
+    document.querySelectorAll("[data-hero-dot]")
+  );
 
-    dots.forEach(function (dot, idx) {
-      dot.addEventListener("click", function () {
-        showSlide(idx);
-        startAuto();
-      });
+  var horizSection = document.getElementById("areas");
+  var horizTrack = document.getElementById("horizontal-track");
+  var horizFill = document.getElementById("horizontal-progress");
+  var horizViewport = document.getElementById("horizontal-viewport");
+
+  var processSection = document.getElementById("proceso");
+  var curtainBoxes = Array.prototype.slice.call(
+    document.querySelectorAll("[data-curtain-box]")
+  );
+  var parallaxImg = document.getElementById("process-parallax-img");
+
+  var stepCards = Array.prototype.slice.call(
+    document.querySelectorAll("[data-step-reveal]")
+  );
+
+  // Baraja apilada (#valores)
+  var reviewSection = document.getElementById("valores");
+  var deckCards = Array.prototype.slice.call(
+    document.querySelectorAll("[data-deck-card]")
+  );
+  var quoteSlides = Array.prototype.slice.call(
+    document.querySelectorAll("[data-quote-slide]")
+  );
+  var deckDots = Array.prototype.slice.call(
+    document.querySelectorAll("[data-deck-dot]")
+  );
+  var activeDeckIdx = 0;
+
+  function applyDeckIndex(idx) {
+    if (!deckCards.length) return;
+    var total = deckCards.length;
+    activeDeckIdx = ((idx % total) + total) % total;
+
+    deckCards.forEach(function (card, i) {
+      var rel = (i - activeDeckIdx + total) % total;
+      if (rel === 0) {
+        card.style.zIndex = String(total);
+        card.style.opacity = "1";
+        card.style.transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
+      } else {
+        var offsetX = rel * 14;
+        var offsetY = rel * -12;
+        var scale = Math.max(0.82, 1 - rel * 0.055);
+        var rot = (rel % 2 === 1 ? -1 : 1) * rel * 1.4;
+        card.style.zIndex = String(total - rel);
+        card.style.opacity = String(Math.max(0.42, 1 - rel * 0.16));
+        card.style.transform =
+          "translate3d(" +
+          offsetX +
+          "px, " +
+          offsetY +
+          "px, 0) scale(" +
+          scale.toFixed(3) +
+          ") rotate(" +
+          rot.toFixed(1) +
+          "deg)";
+      }
     });
 
-    slider.addEventListener("keydown", function (ev) {
-      if (ev.key === "ArrowLeft") {
-        showSlide(current - 1);
-        startAuto();
-      } else if (ev.key === "ArrowRight") {
-        showSlide(current + 1);
-        startAuto();
-      }
+    quoteSlides.forEach(function (s, i) {
+      s.classList.toggle("is-active", i === activeDeckIdx);
     });
+    deckDots.forEach(function (d, i) {
+      var active = i === activeDeckIdx;
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
 
-    slider.addEventListener(
+  var deckPrev = document.querySelector("[data-deck-prev]");
+  var deckNext = document.querySelector("[data-deck-next]");
+  if (deckPrev) {
+    deckPrev.addEventListener("click", function () {
+      applyDeckIndex(activeDeckIdx - 1);
+    });
+  }
+  if (deckNext) {
+    deckNext.addEventListener("click", function () {
+      applyDeckIndex(activeDeckIdx + 1);
+    });
+  }
+  deckDots.forEach(function (d, i) {
+    d.addEventListener("click", function () {
+      applyDeckIndex(i);
+    });
+  });
+  deckCards.forEach(function (c, i) {
+    c.addEventListener("click", function () {
+      applyDeckIndex((i + 1) % deckCards.length);
+    });
+  });
+  applyDeckIndex(0);
+
+  // Swipe en baraja móvil/tablet
+  var deckStack = document.getElementById("deck-stack");
+  if (deckStack) {
+    var swipeStartX = null;
+    deckStack.addEventListener(
       "touchstart",
       function (ev) {
-        touchStartX = ev.changedTouches[0].clientX;
+        swipeStartX = ev.changedTouches[0].clientX;
       },
       { passive: true }
     );
-
-    slider.addEventListener(
+    deckStack.addEventListener(
       "touchend",
       function (ev) {
-        if (touchStartX === null) return;
-        var dx = ev.changedTouches[0].clientX - touchStartX;
-        touchStartX = null;
-        if (Math.abs(dx) > 42) {
-          showSlide(dx < 0 ? current + 1 : current - 1);
-          startAuto();
+        if (swipeStartX === null) return;
+        var dx = ev.changedTouches[0].clientX - swipeStartX;
+        swipeStartX = null;
+        if (Math.abs(dx) > 36) {
+          applyDeckIndex(dx < 0 ? activeDeckIdx + 1 : activeDeckIdx - 1);
         }
       },
       { passive: true }
     );
-
-    slider.addEventListener("mouseenter", stopAuto);
-    slider.addEventListener("mouseleave", startAuto);
-    slider.addEventListener("focusin", stopAuto);
-    slider.addEventListener("focusout", startAuto);
-
-    showSlide(0);
-    startAuto();
   }
 
-  // 3. Formulario de cotización y envío directo al correo vía Resend (321.pe)
+  // Botones móviles para deslizar tarjetas horizontales #areas y galería #galeria
+  var hPrev = document.querySelector("[data-horiz-prev]");
+  var hNext = document.querySelector("[data-horiz-next]");
+  if (horizViewport && hPrev && hNext) {
+    hPrev.addEventListener("click", function () {
+      horizViewport.scrollBy({ left: -290, behavior: "smooth" });
+    });
+    hNext.addEventListener("click", function () {
+      horizViewport.scrollBy({ left: 290, behavior: "smooth" });
+    });
+  }
+
+  var galleryRail = document.getElementById("gallery-rail");
+  var gPrev = document.querySelector("[data-gallery-prev]");
+  var gNext = document.querySelector("[data-gallery-next]");
+  if (galleryRail && gPrev && gNext) {
+    gPrev.addEventListener("click", function () {
+      galleryRail.scrollBy({ left: -340, behavior: "smooth" });
+    });
+    gNext.addEventListener("click", function () {
+      galleryRail.scrollBy({ left: 340, behavior: "smooth" });
+    });
+  }
+
+  var rafPending = false;
+  function updateScrollEffects() {
+    rafPending = false;
+    var vh = Math.max(1, window.innerHeight);
+    var desktop = window.innerWidth > 991;
+
+    // A) Escenas Hero sobre video en escritorio
+    if (heroWrap && heroScenes.length && desktop && !reduceMotion) {
+      var hRect = heroWrap.getBoundingClientRect();
+      var hScrollable = Math.max(1, heroWrap.offsetHeight - vh);
+      var hProg = Math.min(1, Math.max(0, -hRect.top / hScrollable));
+      var sceneIdx = hProg < 0.34 ? 0 : hProg < 0.68 ? 1 : 2;
+      heroScenes.forEach(function (sc, i) {
+        sc.classList.toggle("is-active", i === sceneIdx);
+      });
+      heroDots.forEach(function (dt, i) {
+        dt.classList.toggle("is-active", i === sceneIdx);
+      });
+    } else if (heroScenes.length) {
+      heroScenes.forEach(function (sc, i) {
+        sc.classList.toggle("is-active", i === 0);
+      });
+    }
+
+    // B) Desplazamiento horizontal #areas en escritorio
+    if (horizSection && horizTrack) {
+      if (desktop && !reduceMotion) {
+        var xRect = horizSection.getBoundingClientRect();
+        var xScrollable = Math.max(1, horizSection.offsetHeight - vh);
+        var xProg = Math.min(1, Math.max(0, -xRect.top / xScrollable));
+        var maxShift = Math.max(
+          0,
+          horizTrack.scrollWidth - horizViewport.clientWidth + 32
+        );
+        horizTrack.style.transform =
+          "translate3d(-" + (xProg * maxShift).toFixed(1) + "px, 0, 0)";
+        if (horizFill) {
+          horizFill.style.width = Math.round(25 + xProg * 75) + "%";
+        }
+      } else {
+        horizTrack.style.transform = "none";
+      }
+    }
+
+    // C) Fondo dinámico (#0b2b1d <-> #f4ecdc crema) y cortinas deslizantes (PC y móvil!)
+    if (processSection) {
+      var pRect = processSection.getBoundingClientRect();
+      var nearProcess = pRect.top < vh * 0.72 && pRect.bottom > vh * 0.15;
+      processSection.classList.toggle("is-dark", !nearProcess && pRect.top >= vh * 0.72);
+    }
+
+    curtainBoxes.forEach(function (box, idx) {
+      var shutter = box.querySelector("[data-curtain-shutter]");
+      var img = box.querySelector("img");
+      if (!shutter) return;
+      if (reduceMotion) {
+        shutter.style.transform = "translate3d(105%, 0, 0)";
+        return;
+      }
+      var r = box.getBoundingClientRect();
+      var prog = Math.min(1, Math.max(0, (vh * 0.96 - r.top) / (vh * 0.34)));
+      var dir = idx % 2 === 0 ? -1 : 1;
+      shutter.style.transform =
+        "translate3d(" + (dir * prog * 105).toFixed(1) + "%, 0, 0)";
+      if (img) {
+        var scaleVal = 1.08 - prog * 0.08;
+        img.style.transform = "scale(" + scaleVal.toFixed(3) + ")";
+      }
+    });
+
+    // D) Parallax suave en panorámica de taller (PC y móvil!)
+    if (parallaxImg && !reduceMotion) {
+      var pr = parallaxImg.parentElement.getBoundingClientRect();
+      var pp = Math.min(1, Math.max(0, (vh - pr.top) / (vh + pr.height)));
+      var shiftY = -12 + pp * 16;
+      parallaxImg.style.transform = "translate3d(0, " + shiftY.toFixed(2) + "%, 0)";
+    }
+
+    // E) Pasos de trabajo revelados al entrar en vista
+    stepCards.forEach(function (card) {
+      var cr = card.getBoundingClientRect();
+      if (cr.top < vh * 0.9) {
+        card.classList.add("is-revealed");
+      }
+    });
+
+    // F) Avance sutil de tarjetas apiladas en scroll en escritorio si el usuario está recorriendo #valores
+    if (reviewSection && desktop && !reduceMotion) {
+      var rr = reviewSection.getBoundingClientRect();
+      if (rr.top < vh * 0.3 && rr.bottom > vh * 0.5) {
+        var ratio = Math.min(0.99, Math.max(0, (vh * 0.3 - rr.top) / Math.max(1, rr.height * 0.45)));
+        var autoIdx = Math.min(deckCards.length - 1, Math.floor(ratio * deckCards.length));
+        if (autoIdx !== activeDeckIdx && !reviewSection.dataset.manualLock) {
+          applyDeckIndex(autoIdx);
+        }
+      }
+    }
+  }
+
+  function scheduleEffects() {
+    if (rafPending) return;
+    rafPending = true;
+    window.requestAnimationFrame(updateScrollEffects);
+  }
+
+  if (deckPrev || deckNext) {
+    [deckPrev, deckNext].concat(deckDots, deckCards).forEach(function (el) {
+      if (!el) return;
+      el.addEventListener("click", function () {
+        if (reviewSection) reviewSection.dataset.manualLock = "1";
+      });
+    });
+  }
+
+  window.addEventListener("scroll", scheduleEffects, { passive: true });
+  window.addEventListener("resize", scheduleEffects, { passive: true });
+  updateScrollEffects();
+
+  // 6. Formulario funcional vía Resend hacia contacto@rebiplast.com.pe
   var form = document.getElementById("quote-form");
   var feedback = document.getElementById("quote-feedback");
 
@@ -189,18 +443,14 @@
       true
     );
 
-    if (typeof window.__rebHandleMailto === "function") {
-      window.__rebHandleMailto(mailtoUrl);
-    } else {
-      try {
-        var tmpLink = document.createElement("a");
-        tmpLink.href = mailtoUrl;
-        tmpLink.style.display = "none";
-        document.body.appendChild(tmpLink);
-        tmpLink.click();
-        document.body.removeChild(tmpLink);
-      } catch (err) {}
-    }
+    try {
+      var tmpLink = document.createElement("a");
+      tmpLink.href = mailtoUrl;
+      tmpLink.style.display = "none";
+      document.body.appendChild(tmpLink);
+      tmpLink.click();
+      document.body.removeChild(tmpLink);
+    } catch (err) {}
   }
 
   function resolveContactEndpoint() {
