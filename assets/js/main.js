@@ -160,6 +160,10 @@
     if (!deckCards.length) return;
     var total = deckCards.length;
     activeDeckIdx = ((idx % total) + total) % total;
+    var isMob = window.innerWidth <= 991;
+    var stepX = isMob ? 7 : 14;
+    var stepY = isMob ? -7 : -12;
+    var stepRot = isMob ? 0.9 : 1.4;
 
     deckCards.forEach(function (card, i) {
       var rel = (i - activeDeckIdx + total) % total;
@@ -168,12 +172,12 @@
         card.style.opacity = "1";
         card.style.transform = "translate3d(0, 0, 0) scale(1) rotate(0deg)";
       } else {
-        var offsetX = rel * 14;
-        var offsetY = rel * -12;
-        var scale = Math.max(0.82, 1 - rel * 0.055);
-        var rot = (rel % 2 === 1 ? -1 : 1) * rel * 1.4;
+        var offsetX = rel * stepX;
+        var offsetY = rel * stepY;
+        var scale = Math.max(0.84, 1 - rel * 0.05);
+        var rot = (rel % 2 === 1 ? -1 : 1) * rel * stepRot;
         card.style.zIndex = String(total - rel);
-        card.style.opacity = String(Math.max(0.42, 1 - rel * 0.16));
+        card.style.opacity = String(Math.max(0.45, 1 - rel * 0.16));
         card.style.transform =
           "translate3d(" +
           offsetX +
@@ -330,7 +334,7 @@
         return;
       }
       var r = box.getBoundingClientRect();
-      var prog = Math.min(1, Math.max(0, (vh * 0.96 - r.top) / (vh * 0.34)));
+      var prog = Math.min(1, Math.max(0, (vh * 0.98 - r.top) / (vh * 0.25)));
       var dir = idx % 2 === 0 ? -1 : 1;
       shutter.style.transform =
         "translate3d(" + (dir * prog * 105).toFixed(1) + "%, 0, 0)";
@@ -385,7 +389,14 @@
   }
 
   window.addEventListener("scroll", scheduleEffects, { passive: true });
-  window.addEventListener("resize", scheduleEffects, { passive: true });
+  window.addEventListener(
+    "resize",
+    function () {
+      applyDeckIndex(activeDeckIdx);
+      scheduleEffects();
+    },
+    { passive: true }
+  );
   updateScrollEffects();
 
   // 6. Formulario funcional vía Resend hacia contacto@rebiplast.com.pe

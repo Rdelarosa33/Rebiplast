@@ -30,6 +30,19 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--reb-forest-deep);
+  overflow-x: clip;
+}
+
+main,
+.horizontal-scroll,
+.review-section,
+.instagram-section {
+  overflow-x: clip;
+}
+
+[id="321-floating-wa"],
+.wa-float {
+  display: none !important;
 }
 
 body {
@@ -63,6 +76,7 @@ a {
 
 button {
   font-family: inherit;
+  font-size: 1rem;
 }
 
 .wrap {
@@ -758,6 +772,8 @@ button {
 .cinema-modal-card {
   width: 100%;
   max-width: 600px;
+  max-height: 90dvh;
+  overflow-y: auto;
   background-color: var(--reb-cream);
   color: var(--reb-forest);
   border-radius: 16px;
@@ -774,15 +790,15 @@ button {
 
 .cinema-modal-close {
   position: absolute;
-  top: 1rem;
-  right: 1rem;
-  width: 38px;
-  height: 38px;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--reb-border-dark);
   background: var(--reb-cream-warm);
   color: var(--reb-forest);
-  font-size: 1.35rem;
+  font-size: 1.45rem;
   line-height: 1;
   cursor: pointer;
 }
@@ -1024,6 +1040,11 @@ button {
   position: relative;
 }
 
+.cert-frame-btn picture {
+  display: block;
+  width: 100%;
+}
+
 .cert-frame-btn img {
   width: 100%;
   height: auto !important;
@@ -1041,15 +1062,16 @@ button {
 }
 
 .cert-zoom-chip {
-  position: absolute;
-  bottom: 0.9rem;
-  right: 0.9rem;
-  background: rgba(11, 43, 29, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--reb-forest);
   color: var(--reb-cream-text);
-  font-size: 0.78rem;
+  border-top: 1px solid var(--reb-border-dark);
+  font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.35rem 0.75rem;
-  border-radius: 999px;
+  padding: 0.72rem 1rem;
 }
 
 .cert-list {
@@ -1467,16 +1489,23 @@ button {
    ========================= */
 @media screen and (max-width: 991px) {
   .wrap {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
   }
 
   .nav-inner {
-    padding: 0.75rem 1.25rem;
+    padding: 0.75rem 1.15rem;
   }
 
   .nav-logo {
-    width: 165px;
+    width: 184px;
+    max-width: calc(100vw - 88px);
+  }
+
+  .menu-toggle-btn {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
   }
 
   .nav-cta-pill {
@@ -1493,6 +1522,19 @@ button {
     border-top: 1px solid rgba(168, 213, 179, 0.24);
     padding-left: 0;
     padding-top: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .drawer-meta-title,
+  .modal-badge,
+  .hero-kicker,
+  .section-eyebrow,
+  .area-card-num,
+  .service-row-link,
+  .quote-author,
+  .cert-zoom-chip {
+    font-size: 0.875rem;
+    letter-spacing: 1.4px;
   }
 
   .hero-wrap {
@@ -1505,15 +1547,25 @@ button {
     min-height: 92svh;
   }
 
+  .hero-video-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(7, 29, 19, 0.82) 0%,
+      rgba(11, 43, 29, 0.6) 48%,
+      rgba(7, 29, 19, 0.88) 100%
+    );
+  }
+
   .hero-stage {
     height: auto;
-    padding: 6.25rem 1.25rem 3.5rem;
+    padding: 6rem 1.15rem 3.25rem;
   }
 
   .hero-scene[data-hero-scene="0"] {
     position: relative;
     left: auto;
     right: auto;
+    width: 100%;
     opacity: 1;
     transform: none;
     pointer-events: auto;
@@ -1528,6 +1580,24 @@ button {
   .hero-split-rule {
     grid-template-columns: 1fr;
     gap: 1.35rem;
+    padding-top: 1.6rem;
+  }
+
+  .main-heading--hero {
+    font-size: clamp(2.05rem, 8.2vw, 3.15rem);
+    overflow-wrap: break-word;
+  }
+
+  .hero-sub {
+    font-size: 1.0625rem;
+  }
+
+  .btn-editorial {
+    max-width: 100%;
+    padding: 0.9rem 1.35rem;
+    font-size: 0.95rem;
+    justify-content: center;
+    text-align: center;
   }
 
   .hero-mobile-credentials {
@@ -1535,12 +1605,12 @@ button {
     grid-template-columns: 1fr;
     gap: 1rem;
     background-color: var(--reb-forest);
-    padding: 2rem 1.25rem 2.5rem;
+    padding: 2rem 1.15rem 2.5rem;
     border-top: 1px solid rgba(168, 213, 179, 0.16);
   }
 
   .mobile-cred-card {
-    background: rgba(17, 58, 40, 0.75);
+    background: rgba(17, 58, 40, 0.78);
     border: 1px solid rgba(168, 213, 179, 0.22);
     border-radius: 12px;
     padding: 1.25rem;
@@ -1548,7 +1618,7 @@ button {
 
   .mobile-cred-card h2 {
     font-family: var(--heading);
-    font-size: 1.3rem;
+    font-size: 1.32rem;
     color: var(--reb-cream-text);
     margin: 0 0 0.45rem;
   }
@@ -1556,7 +1626,8 @@ button {
   .mobile-cred-card p {
     margin: 0;
     color: var(--reb-sage);
-    font-size: 0.92rem;
+    font-size: 0.98rem;
+    line-height: 1.6;
   }
 
   /* Horizontal track táctil real en móvil */
@@ -1573,13 +1644,18 @@ button {
   }
 
   .horizontal-header {
-    padding: 0 1.25rem;
+    padding: 0 1.15rem;
     flex-direction: column;
     align-items: flex-start;
   }
 
   .horizontal-nav-btns {
     display: flex;
+  }
+
+  .circle-arrow-btn {
+    width: 44px;
+    height: 44px;
   }
 
   .horizontal-progress-bar {
@@ -1590,7 +1666,7 @@ button {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
-    padding: 0 1.25rem 0.75rem;
+    padding: 0 1.15rem 0.75rem;
     scrollbar-width: none;
   }
 
@@ -1600,13 +1676,44 @@ button {
 
   .horizontal-track {
     transform: none !important;
-    gap: 1.1rem;
-    padding-right: 1.25rem;
+    gap: 1rem;
+    padding-right: 1.15rem;
   }
 
   .area-card {
     flex: 0 0 82vw;
     scroll-snap-align: start;
+  }
+
+  .area-card-desc,
+  .curtain-caption,
+  .step-desc,
+  .cert-item,
+  .contact-info-sub,
+  .contact-meta-row,
+  .modal-desc,
+  .modal-bullets {
+    font-size: 1rem;
+  }
+
+  .services-intro {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.15rem;
+    margin-bottom: 2rem;
+  }
+
+  .service-row {
+    padding: 1.35rem 0.25rem;
+    gap: 1rem;
+  }
+
+  .service-row-title {
+    font-size: 1.32rem;
+  }
+
+  .service-row-sub {
+    font-size: 0.96rem;
   }
 
   .services-section,
@@ -1616,7 +1723,7 @@ button {
   .review-section,
   .instagram-section,
   .contact-section {
-    padding: 4rem 0;
+    padding: 3.75rem 0;
   }
 
   .curtain-duo,
@@ -1627,7 +1734,18 @@ button {
   .footer-grid,
   .form-grid-row {
     grid-template-columns: 1fr;
-    gap: 1.75rem;
+    gap: 1.65rem;
+  }
+
+  .step-card {
+    padding: 1.5rem;
+  }
+
+  .deck-stack {
+    width: calc(100% - 20px);
+    max-width: 340px;
+    height: clamp(260px, 76vw, 355px);
+    margin: 14px auto 8px 0;
   }
 
   .quote-panel {
@@ -1637,26 +1755,94 @@ button {
     padding-top: 1.75rem;
   }
 
+  .deck-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .deck-dot.is-active {
+    width: 30px;
+  }
+
   .gallery-head {
     flex-direction: column;
     align-items: flex-start;
   }
 
+  .long-arrow-btn {
+    min-width: 52px;
+    min-height: 44px;
+  }
+
   .gallery-rail {
-    padding: 0 1.25rem 0.5rem;
+    padding: 0 1.15rem 0.5rem;
   }
 
   .gallery-item {
-    flex: 0 0 74vw;
+    flex: 0 0 76vw;
   }
 
   .contact-info-card,
   .contact-form-card {
-    padding: 2rem 1.35rem;
+    padding: 1.85rem 1.25rem;
+  }
+
+  .field-label {
+    font-size: 0.94rem;
+  }
+
+  .text-field,
+  .textarea {
+    font-size: 1rem;
+    padding: 0.85rem 0.95rem;
+  }
+
+  .form-feedback {
+    font-size: 0.95rem;
   }
 
   .submit-button {
     width: 100%;
+    font-size: 1rem;
+  }
+
+  .footer-summary,
+  .footer-nav a,
+  .footer-bottom {
+    font-size: 0.94rem;
+  }
+
+  .footer-nav a {
+    padding: 0.25rem 0;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+@media screen and (max-width: 380px) {
+  .wrap {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .nav-inner {
+    padding: 0.65rem 1rem;
+  }
+
+  .nav-logo {
+    width: 168px;
+  }
+
+  .hero-stage {
+    padding: 5.5rem 1rem 2.75rem;
+  }
+
+  .btn-editorial {
+    width: 100%;
+    padding: 0.88rem 1rem;
   }
 }
 
